@@ -22,7 +22,7 @@
   --color-warning: oklch(76% 0.15 80);
 
   --shadow-card: 0 1.2rem 3rem oklch(5% 0.01 80 / 30%);
-  --shadow-gold: 0 0.8rem 2.5rem oklch(65% 0.12 80 / 18%);
+  --shadow-gold: 0 0 10rem oklch(65% 0.12 80 / 50%);
 }
 
 * {
@@ -48,11 +48,16 @@ input {
   font: inherit;
 }
 
+.app {
+  margin: 0 auto;
+  max-width: 120rem;
+}
+
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 2rem 5%;
+  padding-block: 2rem;
 
   .logo {
     display: grid;
@@ -93,7 +98,7 @@ input {
     padding: 0.8rem 1.6rem;
     color: inherit;
     font-size: 1.4rem;
-    border-radius: 0.9rem;
+    border-radius: 0.5rem;
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -108,6 +113,7 @@ input {
     }
 
     &:hover {
+      box-shadow: var(--shadow-gold);
       background-color: var(--color-primary);
       color: var(--color-text-dark);
     }
@@ -115,5 +121,53 @@ input {
     &:hover svg {
       fill: var(--color-text-dark);
     }
+  }
+}
+
+.search-bar {
+  border: 2px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  height: 6rem;
+  border-radius: 0.9rem;
+  padding-inline: 0.5rem;
+
+  input {
+    height: 100%;
+    flex-basis: 80%;
+    background: none;
+    border: none;
+    padding-inline: 2rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--color-text-light-2);
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  button {
+    height: calc(100% - 1rem);
+    flex-basis: 20%;
+  }
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 1.8rem;
+  color: var(--color-text-light);
+  font-weight: 600;
+  border-radius: 0.5rem;
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: var(--shadow-gold);
+    filter: brightness(120%);
   }
 }
