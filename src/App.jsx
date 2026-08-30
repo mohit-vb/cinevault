@@ -28,12 +28,12 @@ export default function App() {
           <EmptySearch />
         </SearchResult>
         <MovieDetails>
-          <>
+          {/* <>
             <Details />
             <UserRating />
             <Tip />
-          </>
-          {/* <EmptyDetails /> */}
+          </> */}
+          <EmptyDetails />
         </MovieDetails>
       </main>
     </div>

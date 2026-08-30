@@ -224,7 +224,7 @@ main {
       border-radius: 0.9rem;
       stroke: var(--color-primary);
       grid-row: 1 / 3;
-      background-color: var(--color-bg);
+      background-color: var(--color-bg-light);
     }
 
     h4,
