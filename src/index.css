@@ -1,0 +1,119 @@
+:root {
+  --color-bg: oklch(16.77% 0.00267 248.154);
+  --color-bg-2: oklch(22.369% 0.00496 219.924);
+  --color-highlight: oklch(26.086% 0.015 89.918);
+
+  --color-border: oklch(29.494% 0.02028 86.411);
+  --color-border-2: oklch(28.784% 0.00467 248.154);
+  --color-border-highlight: oklch(42.283% 0.05814 78.932);
+
+  --color-primary: oklch(67.715% 0.12014 77.722); /*button*/
+  --color-icon: oklch(76.295% 0.12064 80.118); /*icon-text*/
+  --color-text-primary: oklch(74.89% 0.12787 78.752);
+
+  --color-text-light: oklch(94% 0.012 85);
+  --color-text-light-2: oklch(85.294% 0.00522 67.337);
+  --color-text-light-3: oklch(76% 0.018 80);
+
+  --color-text-dark: oklch(16.77% 0.00267 248.154);
+
+  --color-success: oklch(70% 0.13 150);
+  --color-error: oklch(65% 0.18 25);
+  --color-warning: oklch(76% 0.15 80);
+
+  --shadow-card: 0 1.2rem 3rem oklch(5% 0.01 80 / 30%);
+  --shadow-gold: 0 0.8rem 2.5rem oklch(65% 0.12 80 / 18%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  height: 100dvh;
+  font-family: "Manrope", sans-serif;
+  font-weight: 400;
+  background-color: var(--color-bg);
+  color: var(--color-text-light);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 5%;
+
+  .logo {
+    display: grid;
+    grid-template-columns: 0.2fr 0.8fr;
+    align-items: center;
+    column-gap: 1rem;
+    text-transform: uppercase;
+
+    svg {
+      stroke: var(--color-icon);
+      grid-row: 1 / 3;
+      width: 4.5rem;
+      height: 4.5rem;
+    }
+
+    h1 {
+      font-size: 3rem;
+
+      span {
+        color: var(--color-primary);
+      }
+    }
+
+    small {
+      grid-column: 2 / 3;
+      font-size: 1.2rem;
+
+      letter-spacing: 1px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      opacity: 0.8;
+    }
+  }
+
+  .button-badge {
+    border: 2px solid var(--color-border);
+    background: none;
+    padding: 0.8rem 1.6rem;
+    color: inherit;
+    font-size: 1.4rem;
+    border-radius: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color-text-primary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    svg {
+      fill: var(--color-icon);
+      stroke: none;
+    }
+
+    &:hover {
+      background-color: var(--color-primary);
+      color: var(--color-text-dark);
+    }
+
+    &:hover svg {
+      fill: var(--color-text-dark);
+    }
+  }
+}
