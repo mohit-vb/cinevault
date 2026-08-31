@@ -30,8 +30,8 @@ export default function Details() {
           Ego.
         </p>
         <div className="details__genre">
-          {"action, adeventure, comedy".split(",").map((genre) => (
-            <span>{genre.trim()}</span>
+          {"action, adeventure, comedy".split(",").map((genre, i) => (
+            <span key={genre + i}>{genre.trim()}</span>
           ))}
         </div>
       </div>

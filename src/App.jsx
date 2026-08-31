@@ -11,6 +11,7 @@ import MovieList from "./components/MovieList";
 import Details from "./components/Details";
 import UserRating from "./components/UserRating";
 import Tip from "./components/Tip";
+import StarRating from "./components/StarRating";
 
 export default function App() {
   return (
@@ -28,12 +29,14 @@ export default function App() {
           <EmptySearch />
         </SearchResult>
         <MovieDetails>
-          {/* <>
+          <>
             <Details />
-            <UserRating />
+            <UserRating>
+              <StarRating maxRating={10} />
+            </UserRating>
             <Tip />
-          </> */}
-          <EmptyDetails />
+          </>
+          {/* <EmptyDetails /> */}
         </MovieDetails>
       </main>
     </div>

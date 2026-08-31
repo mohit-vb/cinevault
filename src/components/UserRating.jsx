@@ -1,8 +1,8 @@
-export default function UserRating() {
+export default function UserRating({ children }) {
   return (
     <div className="user-rating">
       <h3>Your rating</h3>
-      <div>star rating component</div>
+      {children}
     </div>
   );
 }
