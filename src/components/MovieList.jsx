@@ -1,22 +1,36 @@
 import { CalendarDays } from "lucide-react";
+import fallbackPoster from "../assets/fallback-poster.jpg";
 
-export default function MovieList() {
+export default function MovieList({ movies }) {
+  const numOfMovies = movies.length;
   return (
     <div className="movie-list">
       <h3>Search result</h3>
-      <span>Found 9 movies</span>
+      <span>Found {numOfMovies} movies</span>
 
       <ul>
-        <li className="movie">
-          <div role="image" className="movie__poster">
-            &nbsp;
-          </div>
-          <h4 className="movie__title">Interstellar</h4>
-          <span className="movie__release-date">
-            <CalendarDays />
-            2010
-          </span>
-        </li>
+        {movies.map((movie) => (
+          <li className="movie" key={movie.imdbID}>
+            <div
+              role="image"
+              className="movie__poster"
+              style={{
+                backgroundImage: `url(${
+                  movie?.Poster && movie.Poster !== "N/A"
+                    ? movie.Poster
+                    : fallbackPoster
+                })`,
+              }}
+            >
+              &nbsp;
+            </div>
+            <h4 className="movie__title">{movie.Title}</h4>
+            <span className="movie__release-date">
+              <CalendarDays />
+              {movie.Year}
+            </span>
+          </li>
+        ))}
       </ul>
     </div>
   );

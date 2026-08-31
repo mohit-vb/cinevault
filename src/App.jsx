@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import Header from "./components/Header";
 import Logo from "./components/Logo";
 import MovieDetails from "./components/MovieDetails";
@@ -12,8 +13,55 @@ import Details from "./components/Details";
 import UserRating from "./components/UserRating";
 import Tip from "./components/Tip";
 import StarRating from "./components/StarRating";
+import Loader from "./components/Loader";
+import Error from "./components/Error";
+
+const KEY = "951e5239";
 
 export default function App() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [movies, setMovies] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(
+    function () {
+      async function fetchMovies() {
+        try {
+          setError("");
+          setIsLoading(true);
+          const response = await fetch(
+            `https://www.omdbapi.com/?i=tt3896198&apikey=${KEY}&s=${searchQuery}`,
+          );
+
+          if (!response.ok) {
+            throw new Error("Something went wrong with fetching movies!");
+          }
+
+          const moviesData = await response.json();
+
+          if (moviesData.Response === "False")
+            throw new Error("Movie not found! Try different keywords.");
+
+          setMovies(moviesData.Search);
+        } catch (err) {
+          setError(err.message);
+        } finally {
+          setIsLoading(false);
+        }
+      }
+
+      if (searchQuery.length < 3) {
+        setMovies([]);
+        setError("");
+        return;
+      }
+
+      fetchMovies();
+    },
+    [searchQuery],
+  );
+
   return (
     <div className="app">
       <Header>
@@ -21,12 +69,19 @@ export default function App() {
         <WatchlistButton />
       </Header>
 
-      <SearchBar />
+      <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
 
       <main>
         <SearchResult>
-          {/* <MovieList /> */}
-          <EmptySearch />
+          {movies?.length > 0 ? (
+            <>
+              {!isLoading && !error && <MovieList movies={movies} />}
+              {isLoading && <Loader />}
+              {error && <Error msg={error} />}
+            </>
+          ) : (
+            <EmptySearch />
+          )}
         </SearchResult>
         <MovieDetails>
           <>
