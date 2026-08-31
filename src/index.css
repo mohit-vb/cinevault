@@ -375,14 +375,17 @@ main {
   color: var(--color-text-light-2);
   border-bottom: 1px solid var(--color-border-2);
   padding-bottom: 4rem;
+  position: relative;
 
   .details__poster {
     border-radius: 0.5rem;
     overflow: hidden;
     width: 20rem;
     height: 28rem;
-    border: 1px solid red;
     align-self: self-start;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
   }
 
   .details__detail {
@@ -403,8 +406,9 @@ main {
     display: flex;
     align-items: center;
     gap: 1rem;
+    flex-wrap: wrap;
 
-    & span:last-of-type {
+    & .rating {
       display: flex;
       align-items: center;
       gap: 0.5rem;

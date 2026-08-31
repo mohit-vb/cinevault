@@ -1,7 +1,7 @@
 import { CalendarDays } from "lucide-react";
 import fallbackPoster from "../assets/fallback-poster.jpg";
 
-export default function MovieList({ movies }) {
+export default function MovieList({ movies, onSelectMovie }) {
   const numOfMovies = movies.length;
   return (
     <div className="movie-list">
@@ -10,7 +10,11 @@ export default function MovieList({ movies }) {
 
       <ul>
         {movies.map((movie) => (
-          <li className="movie" key={movie.imdbID}>
+          <li
+            className="movie"
+            key={movie.imdbID}
+            onClick={() => onSelectMovie(movie.imdbID)}
+          >
             <div
               role="image"
               className="movie__poster"

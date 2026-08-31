@@ -23,6 +23,15 @@ export default function App() {
   const [movies, setMovies] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [selectedId, setSelectedId] = useState(null);
+
+  const handleSelectMovie = function (movieId) {
+    setSelectedId((selectedId) => (movieId === selectedId ? null : movieId));
+  };
+
+  const handleCloseSlectedMovie = function () {
+    setSelectedId(null);
+  };
 
   useEffect(
     function () {
@@ -75,7 +84,9 @@ export default function App() {
         <SearchResult>
           {movies?.length > 0 ? (
             <>
-              {!isLoading && !error && <MovieList movies={movies} />}
+              {!isLoading && !error && (
+                <MovieList movies={movies} onSelectMovie={handleSelectMovie} />
+              )}
               {isLoading && <Loader />}
               {error && <Error msg={error} />}
             </>
@@ -84,14 +95,20 @@ export default function App() {
           )}
         </SearchResult>
         <MovieDetails>
-          <>
-            <Details />
-            <UserRating>
-              <StarRating maxRating={10} />
-            </UserRating>
-            <Tip />
-          </>
-          {/* <EmptyDetails /> */}
+          {selectedId ? (
+            <>
+              <Details
+                selectedId={selectedId}
+                onCloseMovie={handleCloseSlectedMovie}
+              />
+              <UserRating>
+                <StarRating maxRating={10} />
+              </UserRating>
+              <Tip />
+            </>
+          ) : (
+            <EmptyDetails />
+          )}
         </MovieDetails>
       </main>
     </div>
