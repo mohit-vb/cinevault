@@ -13,19 +13,17 @@ import Details from "./components/Details";
 import Loader from "./components/Loader";
 import Error from "./components/Error";
 import WatchList from "./components/WatchList";
-
-const KEY = "951e5239";
+import { useMovies } from "./hooks/useMovies";
 
 export default function App() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [movies, setMovies] = useState([]);
+  const { movies, isLoading, error } = useMovies(searchQuery);
   const [watchedlist, setWatchedlist] = useState(function () {
     const storedList = localStorage.getItem("watchlist");
     return JSON.parse(storedList);
   });
   const [isWatchedOpen, setIsWatchedOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
+
   const [selectedId, setSelectedId] = useState(null);
 
   const watchlistItems = watchedlist?.length;
@@ -49,8 +47,9 @@ export default function App() {
   };
 
   const handleToggleWatchlist = function () {
+    setSelectedId(null);
     setIsWatchedOpen((isOpen) => !isOpen);
-    handleCloseSlectedMovie();
+    // handleCloseSlectedMovie();
   };
 
   useEffect(
@@ -58,51 +57,6 @@ export default function App() {
       localStorage.setItem("watchlist", JSON.stringify(watchedlist));
     },
     [watchedlist],
-  );
-
-  useEffect(
-    function () {
-      const controller = new AbortController();
-      async function fetchMovies() {
-        try {
-          setError("");
-          setIsLoading(true);
-          const response = await fetch(
-            `https://www.omdbapi.com/?i=tt3896198&apikey=${KEY}&s=${searchQuery}`,
-            { signal: controller.signal },
-          );
-
-          if (!response.ok) {
-            throw new Error("Something went wrong with fetching movies!");
-          }
-
-          const moviesData = await response.json();
-
-          if (moviesData.Response === "False")
-            throw new Error("Movie not found! Try different keywords.");
-
-          setMovies(moviesData.Search);
-          setError("");
-        } catch (err) {
-          if (err.name !== "AbortError") setError(err.message);
-        } finally {
-          setIsLoading(false);
-        }
-      }
-
-      if (searchQuery.length < 3) {
-        setMovies([]);
-        setError("");
-        return;
-      }
-
-      fetchMovies();
-
-      return function () {
-        controller.abort();
-      };
-    },
-    [searchQuery],
   );
 
   return (
@@ -140,7 +94,7 @@ export default function App() {
               onRemovedFromList={handleRemoveFromWatchlist}
               watchedlist={watchedlist}
             />
-          ) : isWatchedOpen && watchedlist.length > 0 ? (
+          ) : isWatchedOpen && watchedlist?.length > 0 ? (
             <WatchList
               watchedlist={watchedlist}
               onRemove={handleRemoveFromWatchlist}
