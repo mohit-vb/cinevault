@@ -36,6 +36,7 @@ export default function StarRating({
   maxRating = 5,
   color = "#c08d34",
   size = 24,
+  onSetRating,
   messages = [
     "Terrible!",
     "Not good!",
@@ -54,6 +55,7 @@ export default function StarRating({
 
   const handleRating = function (rating) {
     setRating(rating);
+    onSetRating(rating);
   };
 
   return (

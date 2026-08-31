@@ -2,6 +2,9 @@ import { Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import fallbackPoster from "../assets/fallback-poster.jpg";
 import Button from "./Button";
+import UserRating from "./UserRating";
+import StarRating from "./StarRating";
+import Tip from "./Tip";
 const KEY = "951e5239";
 
 const btnStyles = {
@@ -12,8 +15,26 @@ const btnStyles = {
   fontSize: "1.4rem",
 };
 
-export default function Details({ selectedId, onCloseMovie }) {
+export default function Details({
+  selectedId,
+  onCloseMovie,
+  onAddToWatchedList,
+  onRemovedFromList,
+  watchedlist,
+}) {
   const [movie, setMovie] = useState({});
+  const [userRating, setUserRating] = useState("");
+
+  const isWatched = watchedlist
+    .map((watchedMovie) => watchedMovie.imdbID)
+    .includes(selectedId);
+
+  const watchedUserRating = watchedlist.find(
+    (movie) => movie.imdbID === selectedId,
+  )?.userRating;
+
+  console.log(isWatched);
+
   const {
     Title: title,
     Poster: poster,
@@ -27,7 +48,18 @@ export default function Details({ selectedId, onCloseMovie }) {
     Runtime: runtime,
     imdbRating,
   } = movie;
-  console.log(selectedId);
+
+  const handleAddToWatchList = function () {
+    const newWatchedMovie = {
+      imdbID: selectedId,
+      title,
+      poster,
+      year,
+      imdbRating,
+      userRating,
+    };
+    onAddToWatchedList(newWatchedMovie);
+  };
 
   useEffect(
     function () {
@@ -37,7 +69,6 @@ export default function Details({ selectedId, onCloseMovie }) {
         );
         const movieData = await response.json();
         setMovie(movieData);
-        console.log(movieData);
       }
 
       fetchMovieDetails();
@@ -46,49 +77,68 @@ export default function Details({ selectedId, onCloseMovie }) {
   );
 
   return (
-    <div className="details">
-      <div
-        className="details__poster"
-        role="image"
-        style={{
-          backgroundImage: `url(${
-            poster && poster !== "N/A" ? poster : fallbackPoster
-          })`,
-        }}
+    <>
+      <div className="details">
+        <div
+          className="details__poster"
+          role="image"
+          style={{
+            backgroundImage: `url(${
+              poster && poster !== "N/A" ? poster : fallbackPoster
+            })`,
+          }}
+        >
+          &nbsp;
+        </div>
+        <div className="details__detail">
+          <h4 className="details__title">{title}</h4>
+          <div className="details__metadata">
+            <span>{year}</span> | <span>{rated}</span>|{" "}
+            <span>{formatRuntime(runtime)}</span>|
+            <span className="rating">
+              <Star />
+              {imdbRating} ( 10 )
+            </span>{" "}
+            | <span>Language : {lang}</span>
+          </div>
+          <p>
+            <strong>Director : </strong> <span>{director}</span>
+          </p>
+          <p>
+            <strong>Actors : </strong> <span>{actors}</span>
+          </p>
+          <p>
+            <strong>Plot : </strong>
+            {plot}
+          </p>
+          <div className="details__genre">
+            {genre?.split(",").map((genre, i) => (
+              <span key={genre + i}>{genre.trim()}</span>
+            ))}
+          </div>
+        </div>
+        <Button styles={btnStyles} onClick={onCloseMovie}>
+          Close
+        </Button>
+      </div>
+      <UserRating
+        onAddMovieToWatchlist={handleAddToWatchList}
+        onRemovedFromList={onRemovedFromList}
+        userRating={userRating}
+        isWatched={isWatched}
+        selectedId={selectedId}
       >
-        &nbsp;
-      </div>
-      <div className="details__detail">
-        <h4 className="details__title">{title}</h4>
-        <div className="details__metadata">
-          <span>{year}</span> | <span>{rated}</span>|{" "}
-          <span>{formatRuntime(runtime)}</span>|
-          <span className="rating">
-            <Star />
-            {imdbRating} ( 10 )
-          </span>{" "}
-          | <span>Language : {lang}</span>
-        </div>
-        <p>
-          <strong>Director : </strong> <span>{director}</span>
-        </p>
-        <p>
-          <strong>Actors : </strong> <span>{actors}</span>
-        </p>
-        <p>
-          <strong>Plot : </strong>
-          {plot}
-        </p>
-        <div className="details__genre">
-          {genre?.split(",").map((genre, i) => (
-            <span key={genre + i}>{genre.trim()}</span>
-          ))}
-        </div>
-      </div>
-      <Button styles={btnStyles} onClick={onCloseMovie}>
-        Close
-      </Button>
-    </div>
+        {watchedUserRating ? (
+          <div className="user-rating-message">
+            You rated this movie with
+            <Star /> <strong>{watchedUserRating} / (10)</strong>
+          </div>
+        ) : (
+          <StarRating maxRating={10} onSetRating={setUserRating} />
+        )}
+      </UserRating>
+      <Tip />
+    </>
   );
 }
 

@@ -21,6 +21,7 @@ const KEY = "951e5239";
 export default function App() {
   const [searchQuery, setSearchQuery] = useState("");
   const [movies, setMovies] = useState([]);
+  const [watchedlist, setWatchedlist] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [selectedId, setSelectedId] = useState(null);
@@ -31,6 +32,16 @@ export default function App() {
 
   const handleCloseSlectedMovie = function () {
     setSelectedId(null);
+  };
+
+  const handleAddWatchedMovie = function (watchedMovie) {
+    setWatchedlist((watchedlist) => [...watchedlist, watchedMovie]);
+  };
+
+  const handleRemoveFromWatchlist = function (watchedId) {
+    setWatchedlist((currentMovies) =>
+      currentMovies.map((movie) => movie.imdbID !== watchedId),
+    );
   };
 
   useEffect(
@@ -96,16 +107,13 @@ export default function App() {
         </SearchResult>
         <MovieDetails>
           {selectedId ? (
-            <>
-              <Details
-                selectedId={selectedId}
-                onCloseMovie={handleCloseSlectedMovie}
-              />
-              <UserRating>
-                <StarRating maxRating={10} />
-              </UserRating>
-              <Tip />
-            </>
+            <Details
+              selectedId={selectedId}
+              onCloseMovie={handleCloseSlectedMovie}
+              onAddToWatchedList={handleAddWatchedMovie}
+              onRemovedFromList={handleRemoveFromWatchlist}
+              watchedlist={watchedlist}
+            />
           ) : (
             <EmptyDetails />
           )}
