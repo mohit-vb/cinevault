@@ -33,8 +33,6 @@ export default function Details({
     (movie) => movie.imdbID === selectedId,
   )?.userRating;
 
-  console.log(isWatched);
-
   const {
     Title: title,
     Poster: poster,

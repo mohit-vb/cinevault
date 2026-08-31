@@ -1,10 +1,10 @@
 import { Bookmark } from "lucide-react";
 
-export default function WatchlistButton() {
+export default function WatchlistButton({ onToggleWatchlist, watchlistItems }) {
   return (
-    <button className="button-badge">
+    <button className="button-badge" onClick={onToggleWatchlist}>
       <Bookmark />
-      <span>My Watchlist (3)</span>
+      <span>My Watchlist ({watchlistItems})</span>
     </button>
   );
 }

@@ -15,6 +15,7 @@ import Tip from "./components/Tip";
 import StarRating from "./components/StarRating";
 import Loader from "./components/Loader";
 import Error from "./components/Error";
+import WatchList from "./components/WatchList";
 
 const KEY = "951e5239";
 
@@ -22,9 +23,12 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState("");
   const [movies, setMovies] = useState([]);
   const [watchedlist, setWatchedlist] = useState([]);
+  const [isWatchedOpen, setIsWatchedOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [selectedId, setSelectedId] = useState(null);
+
+  const watchlistItems = watchedlist?.length;
 
   const handleSelectMovie = function (movieId) {
     setSelectedId((selectedId) => (movieId === selectedId ? null : movieId));
@@ -40,8 +44,13 @@ export default function App() {
 
   const handleRemoveFromWatchlist = function (watchedId) {
     setWatchedlist((currentMovies) =>
-      currentMovies.map((movie) => movie.imdbID !== watchedId),
+      currentMovies.filter((movie) => movie.imdbID !== watchedId),
     );
+  };
+
+  const handleToggleWatchlist = function () {
+    setIsWatchedOpen((isOpen) => !isOpen);
+    handleCloseSlectedMovie();
   };
 
   useEffect(
@@ -86,7 +95,10 @@ export default function App() {
     <div className="app">
       <Header>
         <Logo />
-        <WatchlistButton />
+        <WatchlistButton
+          onToggleWatchlist={handleToggleWatchlist}
+          watchlistItems={watchlistItems}
+        />
       </Header>
 
       <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
@@ -113,6 +125,11 @@ export default function App() {
               onAddToWatchedList={handleAddWatchedMovie}
               onRemovedFromList={handleRemoveFromWatchlist}
               watchedlist={watchedlist}
+            />
+          ) : isWatchedOpen && watchedlist.length > 0 ? (
+            <WatchList
+              watchedlist={watchedlist}
+              onRemove={handleRemoveFromWatchlist}
             />
           ) : (
             <EmptyDetails />
