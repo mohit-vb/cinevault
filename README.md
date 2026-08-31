@@ -1,16 +1,41 @@
-# React + Vite
+# 🎬 CineVault
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **Find. Rate. Remember.**
 
-Currently, two official plugins are available:
+CineVault is a movie discovery and watchlist application built with React and the OMDb API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Search for movies, explore their details, give them your own rating, and add your favorites to a personal watchlist — all within a single-page interface.
 
-## React Compiler
+This project is primarily built to practice **React fundamentals, component composition, state management, data fetching**.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## ✨ Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- 🔎 Search movies using the OMDb API
+- 🎬 View movie details
+- ⭐ Give movies a personal rating out of 10
+- 🔖 Add and remove movies from your watchlist
+- ⏳ Loading states while fetching data
+- ⚠️ Error handling for failed requests
+- 🖼️ Fallback poster when a movie poster isn't available
+- 📭 Empty states for initial search and no results
+- 📁 Persist watchlist to local storage
+
+---
+
+## 🛠️ Built With
+
+- **React**
+- **JavaScript**
+- **HTML**
+- **CSS**
+- **OMDb API**
+
+---
+
+## 📷 Preview
+
+![CineVault preview](./snapshot-1.png)
+![CineVault preview](./snapshot-2.png)
+![CineVault preview](./snapshot-3.png)
