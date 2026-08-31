@@ -14,16 +14,13 @@ import Loader from "./components/Loader";
 import Error from "./components/Error";
 import WatchList from "./components/WatchList";
 import { useMovies } from "./hooks/useMovies";
+import { useLocalStorage } from "./components/useLocalStorage";
 
 export default function App() {
   const [searchQuery, setSearchQuery] = useState("");
   const { movies, isLoading, error } = useMovies(searchQuery);
-  const [watchedlist, setWatchedlist] = useState(function () {
-    const storedList = localStorage.getItem("watchlist");
-    return JSON.parse(storedList);
-  });
+  const [watchedlist, setWatchedlist] = useLocalStorage([], "watched");
   const [isWatchedOpen, setIsWatchedOpen] = useState(false);
-
   const [selectedId, setSelectedId] = useState(null);
 
   const watchlistItems = watchedlist?.length;
@@ -49,15 +46,7 @@ export default function App() {
   const handleToggleWatchlist = function () {
     setSelectedId(null);
     setIsWatchedOpen((isOpen) => !isOpen);
-    // handleCloseSlectedMovie();
   };
-
-  useEffect(
-    function () {
-      localStorage.setItem("watchlist", JSON.stringify(watchedlist));
-    },
-    [watchedlist],
-  );
 
   return (
     <div className="app">
@@ -94,7 +83,7 @@ export default function App() {
               onRemovedFromList={handleRemoveFromWatchlist}
               watchedlist={watchedlist}
             />
-          ) : isWatchedOpen && watchedlist?.length > 0 ? (
+          ) : isWatchedOpen || watchedlist?.length > 0 ? (
             <WatchList
               watchedlist={watchedlist}
               onRemove={handleRemoveFromWatchlist}
