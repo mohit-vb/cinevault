@@ -10,9 +10,6 @@ import EmptySearch from "./components/EmptySearch";
 import EmptyDetails from "./components/EmptyDetails";
 import MovieList from "./components/MovieList";
 import Details from "./components/Details";
-import UserRating from "./components/UserRating";
-import Tip from "./components/Tip";
-import StarRating from "./components/StarRating";
 import Loader from "./components/Loader";
 import Error from "./components/Error";
 import WatchList from "./components/WatchList";
@@ -22,7 +19,10 @@ const KEY = "951e5239";
 export default function App() {
   const [searchQuery, setSearchQuery] = useState("");
   const [movies, setMovies] = useState([]);
-  const [watchedlist, setWatchedlist] = useState([]);
+  const [watchedlist, setWatchedlist] = useState(function () {
+    const storedList = localStorage.getItem("watchlist");
+    return JSON.parse(storedList);
+  });
   const [isWatchedOpen, setIsWatchedOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
@@ -55,12 +55,21 @@ export default function App() {
 
   useEffect(
     function () {
+      localStorage.setItem("watchlist", JSON.stringify(watchedlist));
+    },
+    [watchedlist],
+  );
+
+  useEffect(
+    function () {
+      const controller = new AbortController();
       async function fetchMovies() {
         try {
           setError("");
           setIsLoading(true);
           const response = await fetch(
             `https://www.omdbapi.com/?i=tt3896198&apikey=${KEY}&s=${searchQuery}`,
+            { signal: controller.signal },
           );
 
           if (!response.ok) {
@@ -73,8 +82,9 @@ export default function App() {
             throw new Error("Movie not found! Try different keywords.");
 
           setMovies(moviesData.Search);
+          setError("");
         } catch (err) {
-          setError(err.message);
+          if (err.name !== "AbortError") setError(err.message);
         } finally {
           setIsLoading(false);
         }
@@ -87,6 +97,10 @@ export default function App() {
       }
 
       fetchMovies();
+
+      return function () {
+        controller.abort();
+      };
     },
     [searchQuery],
   );
